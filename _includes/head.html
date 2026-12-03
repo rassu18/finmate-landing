@@ -3,19 +3,19 @@
 
 {% capture page_title %}
   {% if page.url == '/' %}
-    SpendSathi: Offline UPI &amp; SMS Expense Tracker for India
+    Offline Expense Tracker for India (Auto UPI &amp; Bank SMS) | SpendSathi
   {% elsif page.url == '/blog/' or page.title contains 'Money Guides' %}
     Money Guides | SpendSathi
   {% elsif page.layout == 'post' %}
     {{ page.title | truncate: 47, '' }} | SpendSathi
   {% elsif page.title %}
     {% if page.title contains 'SpendSathi' %}
-      {{ page.title | truncate: 60, '' }}
+      {{ page.title }}
     {% else %}
       {{ page.title | truncate: 47, '' }} | SpendSathi
     {% endif %}
   {% else %}
-    SpendSathi: Offline UPI &amp; SMS Expense Tracker for India
+    Offline Expense Tracker for India (Auto UPI &amp; Bank SMS) | SpendSathi
   {% endif %}
 {% endcapture %}
 <title>{{ page_title | strip }}</title>
@@ -101,8 +101,8 @@
         "caption": "SpendSathi Logo"
       },
       "sameAs": [
-        "https://x.com/spendsathi",
-        "https://www.facebook.com/profile.php?id=61578214424919"
+        "https://play.google.com/store/apps/details?id=com.finmate.app",
+        "https://x.com/spendsathi"
       ]
     },
     {
@@ -110,7 +110,7 @@
       "@id": "{{ site.url }}/#website",
       "url": "{{ site.url }}/",
       "name": "SpendSathi",
-      "description": "Secure offline expense tracker and budget manager with automated local SMS parsing for Android.",
+      "description": "Offline expense tracker and auto UPI SMS budget manager for Android users in India.",
       "publisher": {
         "@id": "{{ site.url }}/#organization"
       }
@@ -119,8 +119,8 @@
       "@type": "WebPage",
       "@id": "{{ page.url | absolute_url }}#webpage",
       "url": "{{ page.url | absolute_url }}",
-      "name": "{{ page_title | strip }}",
-      "description": "{{ page.excerpt | default: page.description | default: site.description | strip_html | truncate: 160 }}",
+      "name": {{ page_title | strip | jsonify }},
+      "description": {{ page.excerpt | default: page.description | default: site.description | strip_html | truncate: 160 | jsonify }},
       "isPartOf": {
         "@id": "{{ site.url }}/#website"
       },
@@ -131,16 +131,17 @@
           ".lead-paragraph"
         ]
       }
-    },
+    }{% if page.url == '/' %},
     {
       "@type": "SoftwareApplication",
       "@id": "{{ site.url }}/#software",
-      "name": "SpendSathi",
+      "name": "SpendSathi: Auto Expense Track",
+      "operatingSystem": "ANDROID",
       "applicationCategory": "FinanceApplication",
-      "operatingSystem": "Android",
-      "areaServed": {
-        "@type": "Country",
-        "name": "India"
+      "downloadUrl": "https://play.google.com/store/apps/details?id=com.finmate.app",
+      "installUrl": "https://play.google.com/store/apps/details?id=com.finmate.app",
+      "publisher": {
+        "@id": "{{ site.url }}/#organization"
       },
       "offers": {
         "@type": "Offer",
@@ -148,17 +149,61 @@
         "priceCurrency": "INR",
         "availability": "https://schema.org/InStock"
       },
-      "description": "Privacy-first Android expense tracker app for Indian users. Automatically parses bank, credit card, and UPI SMS alerts 100% locally on your device with Spend Score, budgets, investment separation, and PDF reports.",
+      "description": "Offline expense tracker and auto UPI SMS budget manager for Indian Android users.",
       "url": "{{ site.url }}/",
-      "image": "{{ '/icon.webp' | absolute_url }}",
-      "author": {
-        "@id": "{{ site.url }}/#organization"
-      },
-      "installUrl": "https://play.google.com/store/apps/details?id=com.finmate.app"
-    }
+      "image": "{{ '/icon.webp' | absolute_url }}"
+    }{% endif %}
   ]
 }
 </script>
+
+{% unless page.url == '/' %}
+<!-- BreadcrumbList JSON-LD -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "{{ site.url }}/"
+    }{% if page.layout == 'post' %},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Blog",
+      "item": "{{ site.url }}/blog/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": {{ page.title | jsonify }},
+      "item": {{ page.url | absolute_url | jsonify }}
+    }{% elsif page.url contains '/vs/' %},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Compare",
+      "item": "{{ site.url }}/vs/axio/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": {{ page.title | jsonify }},
+      "item": {{ page.url | absolute_url | jsonify }}
+    }{% else %},
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": {{ page.title | default: page_title | strip | jsonify }},
+      "item": {{ page.url | absolute_url | jsonify }}
+    }{% endif %}
+  ]
+}
+</script>
+{% endunless %}
 
 <!-- Analytics -->
 <script src="https://scripts.seorce.com/api?projectId=6acbb8758085f09fd8e981a7" defer data-uuid="6acbb8758085f09fd8e981a7"></script>

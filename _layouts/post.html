@@ -73,23 +73,18 @@ layout: default
   },
   "headline": {{ page.title | jsonify }},
   "description": {{ page.excerpt | default: page.description | default: site.description | strip_html | truncate: 160 | jsonify }},
-  "datePublished": {{ page.date | date_to_xmlschema | jsonify }},
-  "dateModified": {{ page.last_modified_at | default: page.date | date_to_xmlschema | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
   "image": [
     {% if page.image %}{{ page.image | absolute_url | jsonify }}{% else %}{{ '/social-banner.webp' | absolute_url | jsonify }}{% endif %}
   ],
   "author": {
     "@type": "Person",
-    "name": {{ page.author | default: "SpendSathi Team" | jsonify }}
+    "name": "Mohit Kumar Varma",
+    "url": "https://spendsathi.com/about/"
   },
   "publisher": {
-    "@type": "Organization",
-    "name": "SpendSathi",
-    "url": "{{ site.url }}/",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "{{ '/icon.webp' | absolute_url }}"
-    }
+    "@id": "https://spendsathi.com/#organization"
   }
 }
 </script>
