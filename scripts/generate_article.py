@@ -917,8 +917,8 @@ Download **[SpendSathi on Google Play](https://play.google.com/store/apps/detail
         "slug": "lifestyle-inflation-salary-hike-trap-india",
         "category": "PSYCHOLOGY & WEALTH",
         "theme": "indigo",
-        "graphic_type": "budget_donut",
-        "author": "Mohit Varma",
+        "graphic_type": "raise_split_bar",
+        "author": "Mohit Kumar Varma",
         "excerpt": "Got an appraisal, promotion, or job switch? Learn why expanding your lifestyle to match your new pay scale traps you on the corporate hedonic treadmill—and how the 50% Rule turns pay raises into rapid financial independence.",
         "tags": ["lifestyle inflation", "salary hike", "hedonic treadmill", "financial freedom", "SpendSathi"],
         "read_time": "6 min read",
@@ -992,8 +992,8 @@ Download **[SpendSathi on Google Play](https://play.google.com/store/apps/detail
         "slug": "emergency-car-home-maintenance-sinking-funds-india",
         "category": "BUDGETING STRATEGY",
         "theme": "emerald",
-        "graphic_type": "budget_donut",
-        "author": "Mohit Varma",
+        "graphic_type": "sinking_buckets",
+        "author": "Mohit Kumar Varma",
         "excerpt": "Car insurance renewals, Diwali shopping, school admission fees, and annual health checkups are not unpredictable emergencies. Discover how sinking funds smooth out lump-sum yearly expenses without wrecking your monthly budget.",
         "tags": ["sinking funds", "budgeting", "annual expenses", "personal finance", "SpendSathi"],
         "read_time": "7 min read",
@@ -1250,7 +1250,7 @@ Download **[SpendSathi on Google Play](https://play.google.com/store/apps/detail
         "slug": "upi-micro-spend-audit-india",
         "category": "UPI BUDGETING",
         "theme": "emerald",
-        "graphic_type": "budget_donut",
+        "graphic_type": "upi_tap_bars",
         "author": "Mohit Kumar Varma",
         "excerpt": "A ₹40 chai, ₹120 auto ride, and ₹189 quick-commerce snack feel harmless on their own—until they add up to ₹14,000 a month. Learn how a 7-day UPI micro-spend audit exposes invisible leaks.",
         "tags": ["UPI budgeting", "micro-spending", "expense tracking", "cash flow", "SpendSathi"],
@@ -1328,7 +1328,7 @@ Download **[SpendSathi on Google Play](https://play.google.com/store/apps/detail
         "slug": "salary-day-cashflow-checklist-india",
         "category": "MONTHLY BUDGETING",
         "theme": "cyan",
-        "graphic_type": "budget_donut",
+        "graphic_type": "raise_split_bar",
         "author": "Mohit Kumar Varma",
         "excerpt": "What you do in the first 48 hours after salary credit decides how stressful the 25th of the month feels. Follow this 5-step cash-flow checklist to automate bills, buffers, and daily spend limits.",
         "tags": ["salary day", "cash flow", "monthly budget", "UPI expenses", "SpendSathi"],
@@ -1411,7 +1411,7 @@ Download **[SpendSathi on Google Play](https://play.google.com/store/apps/detail
         "slug": "separate-investments-from-daily-expenses",
         "category": "CASH FLOW CLARITY",
         "theme": "amber",
-        "graphic_type": "budget_donut",
+        "graphic_type": "sip_chart",
         "author": "Mohit Kumar Varma",
         "excerpt": "Does your expense tracker count monthly SIPs or recurring deposits as 'expenses'? Discover why mixing wealth transfers with daily spending distorts your budget and how to fix it.",
         "tags": ["budgeting", "cash flow", "expense categories", "UPI tracking", "SpendSathi"],
@@ -1486,7 +1486,7 @@ Download **[SpendSathi on Google Play](https://play.google.com/store/apps/detail
         "slug": "weekly-sunday-money-reset-upi",
         "category": "WEEKLY HABITS",
         "theme": "teal",
-        "graphic_type": "budget_donut",
+        "graphic_type": "upi_tap_bars",
         "author": "Mohit Kumar Varma",
         "excerpt": "Waiting until the 30th of the month to check your spending is always too late. Use this 10-minute Sunday Money Reset to catch category spikes early and keep your month on pace.",
         "tags": ["weekly budget", "UPI habits", "money reset", "expense tracker", "SpendSathi"],
@@ -1552,7 +1552,7 @@ Download **[SpendSathi on Google Play](https://play.google.com/store/apps/detail
         "slug": "shared-household-expense-tracking-india",
         "category": "HOUSEHOLD BUDGETS",
         "theme": "indigo",
-        "graphic_type": "budget_donut",
+        "graphic_type": "sinking_buckets",
         "author": "Mohit Kumar Varma",
         "excerpt": "Splitting rent, maid salaries, Wi-Fi, groceries, and weekend dinners in India gets messy fast. Here is a practical system to track shared household cash flow cleanly.",
         "tags": ["shared expenses", "household budget", "couples finance", "UPI", "SpendSathi"],
@@ -1870,7 +1870,61 @@ def generate_svg_banner(data, output_path):
   </g>
 """
     else:  # default: budget_donut
-        right_graphic_svg = f"""
+        if graphic_type == "raise_split_bar":
+            right_graphic_svg = f"""
+  <!-- Right Graphic: 50/50 Salary Raise Split Bars -->
+  <g transform="translate(730, 95)">
+    <rect x="0" y="15" width="390" height="390" rx="24" fill="{t['card_bg_rgb']}" stroke="{t['primary']}" stroke-width="2"/>
+    <text x="32" y="65" font-family="'Inter', system-ui, sans-serif" font-size="14" font-weight="700" fill="{t['accent']}" letter-spacing="1.5">PAY RAISE ALLOCATION</text>
+    <text x="32" y="118" font-family="'Inter', system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">50% Automated Savings</text>
+    <rect x="32" y="135" width="326" height="28" rx="14" fill="#1E293B"/>
+    <rect x="32" y="135" width="163" height="28" rx="14" fill="{t['primary']}"/>
+    <text x="32" y="210" font-family="'Inter', system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">50% Lifestyle Upgrades</text>
+    <rect x="32" y="227" width="326" height="28" rx="14" fill="#1E293B"/>
+    <rect x="32" y="227" width="163" height="28" rx="14" fill="#F59E0B"/>
+    <rect x="32" y="300" width="210" height="44" rx="14" fill="{t['badge_bg']}" stroke="{t['primary']}" stroke-width="1.5"/>
+    <text x="137" y="328" font-family="'Inter', system-ui, sans-serif" font-size="15" font-weight="800" fill="{t['badge_text']}" text-anchor="middle">50 / 50 RAISE RULE</text>
+  </g>
+"""
+        elif graphic_type == "sinking_buckets":
+            right_graphic_svg = f"""
+  <!-- Right Graphic: Sinking Fund Buckets -->
+  <g transform="translate(730, 95)">
+    <rect x="0" y="15" width="390" height="390" rx="24" fill="{t['card_bg_rgb']}" stroke="{t['primary']}" stroke-width="2"/>
+    <text x="32" y="65" font-family="'Inter', system-ui, sans-serif" font-size="14" font-weight="700" fill="{t['accent']}" letter-spacing="1.5">SINKING RESERVES</text>
+    <rect x="32" y="100" width="96" height="190" rx="16" fill="#0F172A" stroke="{t['primary']}" stroke-width="2"/>
+    <rect x="42" y="170" width="76" height="108" rx="10" fill="{t['primary']}"/>
+    <text x="80" y="318" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Vehicle</text>
+    <rect x="147" y="100" width="96" height="190" rx="16" fill="#0F172A" stroke="#F59E0B" stroke-width="2"/>
+    <rect x="157" y="145" width="76" height="133" rx="10" fill="#F59E0B"/>
+    <text x="195" y="318" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Festive</text>
+    <rect x="262" y="100" width="96" height="190" rx="16" fill="#0F172A" stroke="#06B6D4" stroke-width="2"/>
+    <rect x="272" y="185" width="76" height="93" rx="10" fill="#06B6D4"/>
+    <text x="310" y="318" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">Annual</text>
+    <text x="195" y="368" font-family="'Inter', system-ui, sans-serif" font-size="14" font-weight="700" fill="{t['accent']}" text-anchor="middle">Zero Month-End Shocks</text>
+  </g>
+"""
+        elif graphic_type == "upi_tap_bars":
+            right_graphic_svg = f"""
+  <!-- Right Graphic: UPI Micro-Spend Tap Bars -->
+  <g transform="translate(730, 95)">
+    <rect x="0" y="15" width="390" height="390" rx="24" fill="{t['card_bg_rgb']}" stroke="{t['primary']}" stroke-width="2"/>
+    <text x="32" y="65" font-family="'Inter', system-ui, sans-serif" font-size="14" font-weight="700" fill="{t['accent']}" letter-spacing="1.5">DAILY UPI TAP AUDIT</text>
+    <line x1="36" y1="305" x2="354" y2="305" stroke="#475569" stroke-width="2"/>
+    <rect x="46" y="235" width="54" height="68" rx="10" fill="{t['accent']}" opacity="0.55"/>
+    <text x="73" y="222" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#CBD5E1" text-anchor="middle">₹45</text>
+    <rect x="122" y="195" width="54" height="108" rx="10" fill="{t['accent']}" opacity="0.75"/>
+    <text x="149" y="182" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#CBD5E1" text-anchor="middle">₹115</text>
+    <rect x="198" y="148" width="54" height="155" rx="10" fill="#F59E0B"/>
+    <text x="225" y="135" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FDE68A" text-anchor="middle">₹189</text>
+    <rect x="274" y="110" width="54" height="193" rx="10" fill="{t['primary']}"/>
+    <text x="301" y="97" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">₹240</text>
+    <rect x="75" y="334" width="240" height="42" rx="14" fill="{t['badge_bg']}" stroke="{t['primary']}" stroke-width="1.5"/>
+    <text x="195" y="360" font-family="'Inter', system-ui, sans-serif" font-size="14" font-weight="800" fill="{t['badge_text']}" text-anchor="middle">SPOT MICRO-LEAKS</text>
+  </g>
+"""
+        else:
+            right_graphic_svg = f"""
   <!-- Right Graphic: 50/30/20 Budget Allocation Ring -->
   <g transform="translate(730, 95)">
     <circle cx="210" cy="220" r="195" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,6" opacity="0.6"/>
@@ -1887,6 +1941,32 @@ def generate_svg_banner(data, output_path):
     <text x="210" y="245" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="{t['accent']}" text-anchor="middle">BUDGET RULE</text>
   </g>
 """
+
+    def _svg_wrap_lines(text, max_chars=48, max_lines=3):
+        words = (text or "").split()
+        lines, cur = [], ""
+        for w in words:
+            cand = f"{cur} {w}".strip()
+            if len(cand) <= max_chars:
+                cur = cand
+            else:
+                if cur:
+                    lines.append(cur)
+                cur = w
+        if cur:
+            lines.append(cur)
+        return lines[:max_lines]
+
+    svg_h1 = data.get('svg_headline_1', data['title'][:28])
+    svg_h2 = data.get('svg_headline_2', '')
+    h1_size = min(42, max(30, int(42 * 22 / max(1, len(svg_h1)))))
+    h2_size = min(42, max(28, int(42 * 22 / max(1, len(svg_h2)))))
+    sub_combined = f"{data.get('svg_subtitle_1', '')} {data.get('svg_subtitle_2', '')}".strip()
+    sub_lines = _svg_wrap_lines(sub_combined, max_chars=48, max_lines=3)
+    sub_svg = "\n".join(
+        f'  <text x="80" y="{315 + idx * 28}" font-family="\'Inter\', system-ui, sans-serif" font-size="18" fill="#94A3B8" font-weight="400">{line}</text>'
+        for idx, line in enumerate(sub_lines)
+    )
 
     svg_content = f"""<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
@@ -1918,23 +1998,22 @@ def generate_svg_banner(data, output_path):
   <circle cx="102" cy="124" r="5" fill="{t['accent']}"/>
   <text x="118" y="129" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="{t['badge_text']}" letter-spacing="1.5">{data.get('category', 'PERSONAL FINANCE')}</text>
 
-  <text x="80" y="205" font-family="'Inter', system-ui, sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" letter-spacing="-1">{data.get('svg_headline_1', data['title'][:32])}</text>
-  <text x="80" y="268" font-family="'Inter', system-ui, sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" letter-spacing="-1"><tspan fill="{t['primary']}">{data.get('svg_headline_2', '')}</tspan></text>
+  <text x="80" y="195" font-family="'Inter', system-ui, sans-serif" font-size="{h1_size}" font-weight="800" fill="#FFFFFF" letter-spacing="-1">{svg_h1}</text>
+  <text x="80" y="252" font-family="'Inter', system-ui, sans-serif" font-size="{h2_size}" font-weight="800" fill="#FFFFFF" letter-spacing="-1"><tspan fill="{t['primary']}">{svg_h2}</tspan></text>
 
-  <text x="80" y="335" font-family="'Inter', system-ui, sans-serif" font-size="19" fill="#94A3B8" font-weight="400">{data.get('svg_subtitle_1', '')}</text>
-  <text x="80" y="365" font-family="'Inter', system-ui, sans-serif" font-size="19" fill="#94A3B8" font-weight="400">{data.get('svg_subtitle_2', '')}</text>
+{sub_svg}
 
-  <line x1="80" y1="415" x2="600" y2="415" stroke="#334155" stroke-width="1.5"/>
+  <line x1="80" y1="405" x2="660" y2="405" stroke="#334155" stroke-width="1.5"/>
 
-  <g transform="translate(80, 445)">
+  <g transform="translate(80, 428)">
     <circle cx="18" cy="18" r="18" fill="{t['bg_svg_end']}" stroke="{t['primary']}" stroke-width="1.5"/>
     <text x="18" y="23" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="{t['accent']}" text-anchor="middle">MV</text>
-    <text x="48" y="23" font-family="'Inter', system-ui, sans-serif" font-size="15" fill="#CBD5E1" font-weight="500">By {data['author']} • {data.get('read_time', '7 min read')}</text>
+    <text x="48" y="23" font-family="'Inter', system-ui, sans-serif" font-size="15" fill="#CBD5E1" font-weight="500">By Mohit Kumar Varma • {data.get('read_time', '7 min read')}</text>
   </g>
 
-  <g transform="translate(80, 560)">
+  <g transform="translate(80, 515)">
     <text x="0" y="0" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">Spend<tspan fill="{t['primary']}">Sathi</tspan></text>
-    <text x="125" y="-1" font-family="'Inter', system-ui, sans-serif" font-size="14" fill="#64748B">• 100% Offline Expense Tracker</text>
+    <text x="125" y="-1" font-family="'Inter', system-ui, sans-serif" font-size="14" fill="#64748B">• Private On-Device Expense Tracker</text>
   </g>
 
 {right_graphic_svg}
@@ -1980,26 +2059,55 @@ def generate_webp_banner(data, output_path):
         draw.ellipse([98, 110, 108, 120], fill=t['accent_rgb'])
         draw.text((118, 106), category_text, fill=t['badge_text_rgb'], font=font_badge)
 
-        # 4. Headlines & Subtitles
+        # 4. Headlines & Subtitles (strictly bounded to max_width=610px, leaving >=60px gutter before x=750)
+        MAX_LEFT_WIDTH = 610
+
+        def _fit_font(text, start_size=42, min_size=28, bold=True):
+            size = start_size
+            while size > min_size:
+                f = get_font(size, bold=bold)
+                if draw.textlength(text, font=f) <= MAX_LEFT_WIDTH:
+                    return f
+                size -= 2
+            return get_font(min_size, bold=bold)
+
+        def _wrap_text(text, font, max_lines=3):
+            words = (text or "").split()
+            lines, cur = [], ""
+            for w in words:
+                cand = f"{cur} {w}".strip()
+                if draw.textlength(cand, font=font) <= MAX_LEFT_WIDTH:
+                    cur = cand
+                else:
+                    if cur:
+                        lines.append(cur)
+                    cur = w
+            if cur:
+                lines.append(cur)
+            return lines[:max_lines]
+
         h1 = data.get('svg_headline_1', data['title'][:32])
         h2 = data.get('svg_headline_2', '')
-        s1 = data.get('svg_subtitle_1', '')
-        s2 = data.get('svg_subtitle_2', '')
+        sub_combined = f"{data.get('svg_subtitle_1', '')} {data.get('svg_subtitle_2', '')}".strip()
 
-        draw.text((80, 160), h1, fill=(255, 255, 255), font=font_large)
-        draw.text((80, 220), h2, fill=t['primary_rgb'], font=font_large)
-        draw.text((80, 305), s1, fill=(148, 163, 184), font=font_sub)
-        draw.text((80, 338), s2, fill=(148, 163, 184), font=font_sub)
+        font_h1 = _fit_font(h1, start_size=42, min_size=28, bold=True)
+        font_h2 = _fit_font(h2, start_size=42, min_size=26, bold=True)
+        sub_lines = _wrap_text(sub_combined, font_sub, max_lines=3)
+
+        draw.text((80, 155), h1, fill=(255, 255, 255), font=font_h1)
+        draw.text((80, 212), h2, fill=t['primary_rgb'], font=font_h2)
+        for idx, line in enumerate(sub_lines):
+            draw.text((80, 285 + idx * 30), line, fill=(148, 163, 184), font=font_sub)
 
         # 5. Divider & Author
-        draw.line([(80, 410), (600, 410)], fill=(51, 65, 85), width=2)
-        draw.ellipse([80, 435, 116, 471], fill=t['bg_end'], outline=t['primary_rgb'], width=2)
-        draw.text((90, 443), "MV", fill=t['accent_rgb'], font=font_badge)
-        draw.text((130, 444), f"By {data['author']}  •  {data.get('read_time', '7 min read')}", fill=(203, 213, 225), font=font_author)
+        draw.line([(80, 395), (660, 395)], fill=(51, 65, 85), width=2)
+        draw.ellipse([80, 415, 116, 451], fill=t['bg_end'], outline=t['primary_rgb'], width=2)
+        draw.text((90, 423), "MV", fill=t['accent_rgb'], font=font_badge)
+        draw.text((130, 424), f"By Mohit Kumar Varma  •  {data.get('read_time', '7 min read')}", fill=(203, 213, 225), font=font_author)
 
-        # 6. SpendSathi Wordmark at bottom
-        draw.text((80, 545), "SpendSathi", fill=t['primary_rgb'], font=font_brand)
-        draw.text((215, 550), "•  100% Offline Expense Tracker", fill=(100, 116, 139), font=font_author)
+        # 6. SpendSathi Wordmark at bottom (100px+ safe margin from 630px bottom)
+        draw.text((80, 500), "SpendSathi", fill=t['primary_rgb'], font=font_brand)
+        draw.text((215, 505), "•  Private On-Device Expense Tracker", fill=(100, 116, 139), font=font_author)
 
         # 7. Render distinct stylized right-side illustration
         right_box = [750, 110, 1130, 490]
@@ -2095,6 +2203,46 @@ def generate_webp_banner(data, output_path):
             draw.text((975, 310), "DEFAULT", fill=(255, 255, 255), font=font_graphic)
             draw.rounded_rectangle([805, 430, 1075, 470], radius=14, fill=t['bg_start'], outline=t['primary_rgb'])
             draw.text((820, 442), "Breakeven: Deductions > ₹3.75L", fill=t['accent_rgb'], font=font_badge)
+
+        elif graphic_type == "raise_split_bar":
+            draw.text((785, 145), "PAY RAISE ALLOCATION", fill=t['accent_rgb'], font=font_badge)
+            draw.text((785, 195), "50% Automated Savings", fill=(255, 255, 255), font=font_graphic)
+            draw.rounded_rectangle([785, 225, 1095, 253], radius=14, fill=(30, 41, 59))
+            draw.rounded_rectangle([785, 225, 940, 253], radius=14, fill=t['primary_rgb'])
+            draw.text((785, 285), "50% Lifestyle Upgrades", fill=(255, 255, 255), font=font_graphic)
+            draw.rounded_rectangle([785, 315, 1095, 343], radius=14, fill=(30, 41, 59))
+            draw.rounded_rectangle([785, 315, 940, 343], radius=14, fill=(245, 158, 11))
+            draw.rounded_rectangle([785, 390, 995, 434], radius=14, fill=t['badge_bg_rgb'], outline=t['primary_rgb'], width=2)
+            draw.text((810, 404), "50 / 50 RAISE RULE", fill=t['badge_text_rgb'], font=font_badge)
+
+        elif graphic_type == "sinking_buckets":
+            draw.text((785, 140), "SINKING RESERVES", fill=t['accent_rgb'], font=font_badge)
+            draw.rounded_rectangle([785, 185, 875, 365], radius=14, fill=t['bg_start'], outline=t['primary_rgb'], width=2)
+            draw.rounded_rectangle([795, 250, 865, 355], radius=10, fill=t['primary_rgb'])
+            draw.text((805, 378), "Vehicle", fill=(255, 255, 255), font=font_badge)
+
+            draw.rounded_rectangle([895, 185, 985, 365], radius=14, fill=t['bg_start'], outline=(245, 158, 11), width=2)
+            draw.rounded_rectangle([905, 225, 975, 355], radius=10, fill=(245, 158, 11))
+            draw.text((915, 378), "Festive", fill=(255, 255, 255), font=font_badge)
+
+            draw.rounded_rectangle([1005, 185, 1095, 365], radius=14, fill=t['bg_start'], outline=(6, 182, 212), width=2)
+            draw.rounded_rectangle([1015, 265, 1085, 355], radius=10, fill=(6, 182, 212))
+            draw.text((1025, 378), "Annual", fill=(255, 255, 255), font=font_badge)
+            draw.text((845, 430), "Zero Month-End Shocks", fill=t['accent_rgb'], font=font_graphic)
+
+        elif graphic_type == "upi_tap_bars":
+            draw.text((785, 140), "DAILY UPI TAP AUDIT", fill=t['accent_rgb'], font=font_badge)
+            draw.line([(785, 375), (1095, 375)], fill=(71, 85, 105), width=2)
+            draw.rounded_rectangle([795, 305, 845, 373], radius=8, fill=t['accent_rgb'])
+            draw.text((805, 282), "₹45", fill=(203, 213, 225), font=font_badge)
+            draw.rounded_rectangle([870, 265, 920, 373], radius=8, fill=t['accent_rgb'])
+            draw.text((876, 242), "₹115", fill=(203, 213, 225), font=font_badge)
+            draw.rounded_rectangle([945, 220, 995, 373], radius=8, fill=(245, 158, 11))
+            draw.text((951, 197), "₹189", fill=(253, 230, 138), font=font_badge)
+            draw.rounded_rectangle([1020, 180, 1070, 373], radius=8, fill=t['primary_rgb'])
+            draw.text((1026, 157), "₹240", fill=(255, 255, 255), font=font_badge)
+            draw.rounded_rectangle([820, 410, 1060, 452], radius=14, fill=t['badge_bg_rgb'], outline=t['primary_rgb'], width=2)
+            draw.text((865, 424), "SPOT MICRO-LEAKS", fill=t['badge_text_rgb'], font=font_badge)
 
         else:  # budget_donut
             draw.arc([800, 150, 1080, 430], start=0, end=180, fill=t['primary_rgb'], width=32)

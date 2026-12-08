@@ -23,14 +23,14 @@ description: Practical personal finance guides, UPI budgeting strategies, and mo
 
             {% if post.image %}
             <a href="{{ post.url | relative_url }}" aria-label="{{ post.title }}">
-                <!-- Fixed-height image box — prevents alt-text overflow on broken loads -->
-                <div class="w-full max-w-full h-[180px] overflow-hidden bg-slate-100 block leading-none">
+                <!-- 1200x630 aspect ratio — prevents bottom footer clipping -->
+                <div class="w-full max-w-full aspect-[1200/630] overflow-hidden bg-slate-100 block leading-none">
                     <img src="{{ post.image | relative_url }}"
                          alt="{{ post.title }}"
                          width="400"
-                         height="180"
+                         height="210"
                          loading="lazy"
-                         class="w-full max-w-full h-auto min-h-full object-cover block group-hover:scale-105 transition-transform duration-300"
+                         class="w-full max-w-full h-full object-cover block group-hover:scale-105 transition-transform duration-300"
                          onerror="this.parentElement.style.display='none'">
                 </div>
             </a>

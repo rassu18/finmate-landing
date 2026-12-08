@@ -28,40 +28,42 @@
   <circle cx="102" cy="124" r="5" fill="#34D399"/>
   <text x="118" y="129" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#BBF7D0" letter-spacing="1.5">UPI BUDGETING</text>
 
-  <text x="80" y="205" font-family="'Inter', system-ui, sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" letter-spacing="-1">UPI Micro-Spend Audit</text>
-  <text x="80" y="268" font-family="'Inter', system-ui, sans-serif" font-size="44" font-weight="800" fill="#FFFFFF" letter-spacing="-1"><tspan fill="#10B981">Stop ₹50–₹200 Leaks</tspan></text>
+  <text x="80" y="195" font-family="'Inter', system-ui, sans-serif" font-size="42" font-weight="800" fill="#FFFFFF" letter-spacing="-1">UPI Micro-Spend Audit</text>
+  <text x="80" y="252" font-family="'Inter', system-ui, sans-serif" font-size="42" font-weight="800" fill="#FFFFFF" letter-spacing="-1"><tspan fill="#10B981">Stop ₹50–₹200 Leaks</tspan></text>
 
-  <text x="80" y="335" font-family="'Inter', system-ui, sans-serif" font-size="19" fill="#94A3B8" font-weight="400">How small frictionless QR scans quietly erode monthly cash flow</text>
-  <text x="80" y="365" font-family="'Inter', system-ui, sans-serif" font-size="19" fill="#94A3B8" font-weight="400">and a 7-day on-device audit that puts you back in control.</text>
+  <text x="80" y="315" font-family="'Inter', system-ui, sans-serif" font-size="18" fill="#94A3B8" font-weight="400">How small frictionless QR scans quietly erode</text>
+  <text x="80" y="343" font-family="'Inter', system-ui, sans-serif" font-size="18" fill="#94A3B8" font-weight="400">monthly cash flow and a 7-day on-device audit</text>
+  <text x="80" y="371" font-family="'Inter', system-ui, sans-serif" font-size="18" fill="#94A3B8" font-weight="400">that puts you back in control.</text>
 
-  <line x1="80" y1="415" x2="600" y2="415" stroke="#334155" stroke-width="1.5"/>
+  <line x1="80" y1="405" x2="660" y2="405" stroke="#334155" stroke-width="1.5"/>
 
-  <g transform="translate(80, 445)">
+  <g transform="translate(80, 428)">
     <circle cx="18" cy="18" r="18" fill="#0B2F29" stroke="#10B981" stroke-width="1.5"/>
     <text x="18" y="23" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#34D399" text-anchor="middle">MV</text>
     <text x="48" y="23" font-family="'Inter', system-ui, sans-serif" font-size="15" fill="#CBD5E1" font-weight="500">By Mohit Kumar Varma • 6 min read</text>
   </g>
 
-  <g transform="translate(80, 560)">
+  <g transform="translate(80, 515)">
     <text x="0" y="0" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">Spend<tspan fill="#10B981">Sathi</tspan></text>
-    <text x="125" y="-1" font-family="'Inter', system-ui, sans-serif" font-size="14" fill="#64748B">• 100% Offline Expense Tracker</text>
+    <text x="125" y="-1" font-family="'Inter', system-ui, sans-serif" font-size="14" fill="#64748B">• Private On-Device Expense Tracker</text>
   </g>
 
 
-  <!-- Right Graphic: 50/30/20 Budget Allocation Ring -->
+  <!-- Right Graphic: UPI Micro-Spend Tap Bars -->
   <g transform="translate(730, 95)">
-    <circle cx="210" cy="220" r="195" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="4,6" opacity="0.6"/>
-    <!-- 50% Arc -->
-    <path d="M 210,35 A 185,185 0 0,1 210,405" fill="none" stroke="#10B981" stroke-width="36" stroke-linecap="round"/>
-    <!-- 30% Arc -->
-    <path d="M 210,405 A 185,185 0 0,1 55,140" fill="none" stroke="#F59E0B" stroke-width="36" stroke-linecap="round"/>
-    <!-- 20% Arc -->
-    <path d="M 55,140 A 185,185 0 0,1 210,35" fill="none" stroke="#06B6D4" stroke-width="36" stroke-linecap="round"/>
-
-    <!-- Central Hub -->
-    <circle cx="210" cy="220" r="110" fill="(11, 54, 47)" stroke="#10B981" stroke-width="2"/>
-    <text x="210" y="215" font-family="'Inter', system-ui, sans-serif" font-size="34" font-weight="900" fill="#FFFFFF" text-anchor="middle">50/30/20</text>
-    <text x="210" y="245" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#34D399" text-anchor="middle">BUDGET RULE</text>
+    <rect x="0" y="15" width="390" height="390" rx="24" fill="(11, 54, 47)" stroke="#10B981" stroke-width="2"/>
+    <text x="32" y="65" font-family="'Inter', system-ui, sans-serif" font-size="14" font-weight="700" fill="#34D399" letter-spacing="1.5">DAILY UPI TAP AUDIT</text>
+    <line x1="36" y1="305" x2="354" y2="305" stroke="#475569" stroke-width="2"/>
+    <rect x="46" y="235" width="54" height="68" rx="10" fill="#34D399" opacity="0.55"/>
+    <text x="73" y="222" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#CBD5E1" text-anchor="middle">₹45</text>
+    <rect x="122" y="195" width="54" height="108" rx="10" fill="#34D399" opacity="0.75"/>
+    <text x="149" y="182" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#CBD5E1" text-anchor="middle">₹115</text>
+    <rect x="198" y="148" width="54" height="155" rx="10" fill="#F59E0B"/>
+    <text x="225" y="135" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FDE68A" text-anchor="middle">₹189</text>
+    <rect x="274" y="110" width="54" height="193" rx="10" fill="#10B981"/>
+    <text x="301" y="97" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">₹240</text>
+    <rect x="75" y="334" width="240" height="42" rx="14" fill="#064E3B" stroke="#10B981" stroke-width="1.5"/>
+    <text x="195" y="360" font-family="'Inter', system-ui, sans-serif" font-size="14" font-weight="800" fill="#BBF7D0" text-anchor="middle">SPOT MICRO-LEAKS</text>
   </g>
 
 </svg>
