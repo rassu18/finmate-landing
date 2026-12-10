@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="bg" cx="25%" cy="45%" r="75%">
+      <stop offset="0%" stop-color="#0A253A"/>
+      <stop offset="100%" stop-color="#061826"/>
+    </radialGradient>
+    <pattern id="grid" x="0" y="0" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#334155" opacity="0.45"/>
+    </pattern>
+    <radialGradient id="glow-1" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#06B6D4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-2" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10B981" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur24">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+
+  <!-- Left Content: Editorial Typography -->
+  <rect x="80" y="105" width="250" height="38" rx="19" fill="#082F49" stroke="#06B6D4" stroke-width="1.4"/>
+  <circle cx="102" cy="124" r="5" fill="#38BDF8"/>
+  <text x="118" y="129" font-family="'Inter', system-ui, sans-serif" font-size="12" font-weight="700" fill="#CFFAFE" letter-spacing="1.5">MONTHLY BUDGETING</text>
+
+  <text x="80" y="195" font-family="'Inter', system-ui, sans-serif" font-size="42" font-weight="800" fill="#FFFFFF" letter-spacing="-1">Salary-Day Checklist</text>
+  <text x="80" y="252" font-family="'Inter', system-ui, sans-serif" font-size="38" font-weight="800" fill="#FFFFFF" letter-spacing="-1"><tspan fill="#06B6D4">First 48 Hours Blueprint</tspan></text>
+
+  <text x="80" y="315" font-family="'Inter', system-ui, sans-serif" font-size="18" fill="#94A3B8" font-weight="400">Five quick cash-flow moves on payday that</text>
+  <text x="80" y="343" font-family="'Inter', system-ui, sans-serif" font-size="18" fill="#94A3B8" font-weight="400">prevent month-end crunches and keep your daily</text>
+  <text x="80" y="371" font-family="'Inter', system-ui, sans-serif" font-size="18" fill="#94A3B8" font-weight="400">UPI budget clear all month long.</text>
+
+  <line x1="80" y1="405" x2="660" y2="405" stroke="#334155" stroke-width="1.5"/>
+
+  <g transform="translate(80, 428)">
+    <circle cx="18" cy="18" r="18" fill="#0A253A" stroke="#06B6D4" stroke-width="1.5"/>
+    <text x="18" y="23" font-family="'Inter', system-ui, sans-serif" font-size="13" font-weight="700" fill="#38BDF8" text-anchor="middle">MV</text>
+    <text x="48" y="23" font-family="'Inter', system-ui, sans-serif" font-size="15" fill="#CBD5E1" font-weight="500">By Mohit Kumar Varma • 6 min read</text>
+  </g>
+
+  <g transform="translate(80, 515)">
+    <text x="0" y="0" font-family="'Inter', system-ui, sans-serif" font-size="22" font-weight="800" fill="#FFFFFF">Spend<tspan fill="#06B6D4">Sathi</tspan></text>
+    <text x="125" y="-1" font-family="'Inter', system-ui, sans-serif" font-size="14" fill="#64748B">• Private On-Device Expense Tracker</text>
+  </g>
+
+
+  <!-- Right Graphic: 50/50 Salary Raise Split Bars -->
+  <g transform="translate(730, 95)">
+    <rect x="0" y="15" width="390" height="390" rx="24" fill="(14, 51, 77)" stroke="#06B6D4" stroke-width="2"/>
+    <text x="32" y="65" font-family="'Inter', system-ui, sans-serif" font-size="14" font-weight="700" fill="#38BDF8" letter-spacing="1.5">PAY RAISE ALLOCATION</text>
+    <text x="32" y="118" font-family="'Inter', system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">50% Automated Savings</text>
+    <rect x="32" y="135" width="326" height="28" rx="14" fill="#1E293B"/>
+    <rect x="32" y="135" width="163" height="28" rx="14" fill="#06B6D4"/>
+    <text x="32" y="210" font-family="'Inter', system-ui, sans-serif" font-size="16" font-weight="700" fill="#FFFFFF">50% Lifestyle Upgrades</text>
+    <rect x="32" y="227" width="326" height="28" rx="14" fill="#1E293B"/>
+    <rect x="32" y="227" width="163" height="28" rx="14" fill="#F59E0B"/>
+    <rect x="32" y="300" width="210" height="44" rx="14" fill="#082F49" stroke="#06B6D4" stroke-width="1.5"/>
+    <text x="137" y="328" font-family="'Inter', system-ui, sans-serif" font-size="15" font-weight="800" fill="#CFFAFE" text-anchor="middle">50 / 50 RAISE RULE</text>
+  </g>
+
+</svg>
