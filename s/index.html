@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>SpendSathi Split Summary</title>
+  <style>
+    :root {
+      --bg: #faf9f6;
+      --slate: #0f172a;
+      --slate-light: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --gold: #f59e0b;
+      --gold-soft: #fef3c7;
+      --emerald: #059669;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--slate);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background: var(--slate);
+      color: #ffffff;
+      padding: 20px 18px 24px;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+    .container {
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+    }
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+    .brand-pill {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: var(--gold);
+    }
+    .badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    h1 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+    .total-box {
+      margin-top: 16px;
+      background: var(--slate-light);
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .total-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: #94a3b8;
+      font-weight: 700;
+    }
+    .total-amount {
+      font-size: 24px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+    main {
+      flex: 1;
+      padding: 16px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .row:last-child { border-bottom: none; padding-bottom: 0; }
+    .row:first-of-type { padding-top: 0; }
+    .row-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--slate);
+    }
+    .row-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .amount {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--slate);
+      white-space: nowrap;
+    }
+    .upi-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--slate);
+      color: var(--gold);
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+    .upi-btn:hover { opacity: 0.92; }
+    .empty-state {
+      text-align: center;
+      padding: 36px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    footer {
+      text-align: center;
+      padding: 18px 16px 28px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    footer a {
+      color: var(--slate);
+      font-weight: 700;
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand-row">
+        <span class="brand-pill">SpendSathi Splits</span>
+        <span class="badge">Read-Only Summary</span>
+      </div>
+      <h1 id="group-title">Loading split...</h1>
+      <p id="group-meta" class="subtitle">Fetching shared snapshot</p>
+      <div class="total-box">
+        <span class="total-label">Total Group Spend</span>
+        <span id="total-spend" class="total-amount">₹0</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="container" id="content">
+      <div class="card empty-state" id="status-box">Loading summary...</div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <a href="https://play.google.com/store/apps/details?id=com.finmate.app" target="_blank" rel="noopener">
+        Split &amp; tracked with SpendSathi — 100% private expense tracker
+      </a>
+    </div>
+  </footer>
+
+  <!-- Firebase Web SDK (Compat v10) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyC_gSkCMx1liE1TpmG_2ntTtH4yu7yn0Ac",
+      authDomain: "finmate-65480.firebaseapp.com",
+      projectId: "finmate-65480",
+      storageBucket: "finmate-65480.firebasestorage.app",
+      messagingSenderId: "376585017201",
+      appId: "1:376585017201:android:bd3bac2a701e4b082048d0"
+    };
+
+    function formatPaise(paise) {
+      const n = Number(paise || 0);
+      const rupees = Math.floor(Math.abs(n) / 100);
+      const rem = Math.abs(n) % 100;
+      const formatted = rupees.toLocaleString("en-IN");
+      const prefix = n < 0 ? "-" : "";
+      return rem === 0
+        ? `${prefix}₹${formatted}`
+        : `${prefix}₹${formatted}.${String(rem).padStart(2, "0")}`;
+    }
+
+    function paiseToUpiDecimal(paise) {
+      return (Number(paise || 0) / 100).toFixed(2);
+    }
+
+    function formatDate(millis) {
+      if (!millis) return "";
+      return new Date(Number(millis)).toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function buildUpiLink(upiId, creatorName, amountPaise, title) {
+      const params = new URLSearchParams({
+        pa: upiId,
+        pn: creatorName || "SpendSathi User",
+        am: paiseToUpiDecimal(amountPaise),
+        cu: "INR",
+        tn: title || "Split Settlement"
+      });
+      return `upi://pay?${params.toString()}`;
+    }
+
+    async function loadSplit() {
+      const params = new URLSearchParams(window.location.search);
+      const slug = params.get("id");
+      const content = document.getElementById("content");
+      const titleEl = document.getElementById("group-title");
+      const metaEl = document.getElementById("group-meta");
+      const totalEl = document.getElementById("total-spend");
+
+      if (!slug) {
+        titleEl.textContent = "Invalid Split Link";
+        metaEl.textContent = "Missing ?id= parameter";
+        content.innerHTML = `<div class="card empty-state">Please ask the sender for a valid SpendSathi split link.</div>`;
+        return;
+      }
+
+      try {
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const doc = await db.collection("shared_splits").doc(slug).get();
+
+        if (!doc.exists) {
+          titleEl.textContent = "Split Not Found";
+          metaEl.textContent = "This link may have been deleted or expired.";
+          content.innerHTML = `<div class="card empty-state">No split summary found for ID <strong>${escapeHtml(slug)}</strong>.</div>`;
+          return;
+        }
+
+        const data = doc.data();
+        titleEl.textContent = data.title || "Expense Split";
+        metaEl.textContent = `Created by ${data.creatorName || "Friend"} • Updated ${formatDate(data.updatedAt)}`;
+        totalEl.textContent = formatPaise(data.totalPaise || 0);
+
+        const transfers = Array.isArray(data.simplifiedTransfers) ? data.simplifiedTransfers : [];
+        const expenses = Array.isArray(data.expenses) ? data.expenses : [];
+        const upiId = (data.creatorUpiId || "").trim();
+
+        let html = "";
+
+        // Balances Card
+        html += `<div class="card"><div class="section-title">Who Pays Whom</div>`;
+        if (transfers.length === 0) {
+          html += `<div class="row"><span class="row-title" style="color: var(--emerald);">Everyone is settled up!</span></div>`;
+        } else {
+          transfers.forEach((t) => {
+            const showUpi = Boolean(upiId) && (t.toIsSelf === true || t.to === data.creatorName);
+            const upiBtn = showUpi
+              ? `<a class="upi-btn" href="${escapeHtml(buildUpiLink(upiId, data.creatorName, t.amountPaise, data.title))}">Pay via UPI</a>`
+              : "";
+            html += `
+              <div class="row">
+                <div>
+                  <div class="row-title">${escapeHtml(t.from)} → ${escapeHtml(t.to)}</div>
+                  <div class="row-meta">${formatPaise(t.amountPaise)}</div>
+                </div>
+                ${upiBtn}
+              </div>`;
+          });
+        }
+        html += `</div>`;
+
+        // Expenses Card
+        html += `<div class="card"><div class="section-title">Expenses (${expenses.length})</div>`;
+        if (expenses.length === 0) {
+          html += `<div class="row"><span class="row-meta">No expenses recorded yet.</span></div>`;
+        } else {
+          expenses.forEach((e) => {
+            html += `
+              <div class="row">
+                <div>
+                  <div class="row-title">${escapeHtml(e.title)}</div>
+                  <div class="row-meta">${formatDate(e.dateMillis)} • Paid by ${escapeHtml(e.paidBy)}</div>
+                </div>
+                <span class="amount">${formatPaise(e.amountPaise)}</span>
+              </div>`;
+          });
+        }
+        html += `</div>`;
+
+        content.innerHTML = html;
+      } catch (err) {
+        titleEl.textContent = "Unable to Load Split";
+        metaEl.textContent = "Please try again shortly.";
+        content.innerHTML = `<div class="card empty-state">Error loading split summary: ${escapeHtml(err.message)}</div>`;
+      }
+    }
+
+    loadSplit();
+  </script>
+</body>
+</html>
